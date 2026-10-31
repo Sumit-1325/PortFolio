@@ -1,0 +1,9 @@
+# Originals and build notes; the site only uses images/ and assets/
+Assests/
+Guide/
+assets/CodingNexus.png
+
+# OS / editor clutter
+Thumbs.db
+.DS_Store
+.vscode/

@@ -1,0 +1,986 @@
+:root {
+    --grad: linear-gradient(to right, #14a1f9, #e100f9);
+    --photo-tint: linear-gradient(135deg, #e3f3fe, #f8e1fe);
+    --border: 2px solid #000;
+    --muted: #555;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    scroll-behavior: smooth;
+    list-style: none;
+}
+
+body {
+    background: #fff;
+    color: #000;
+    overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #14a1f9;
+    outline-offset: 3px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 18px; }
+::-webkit-scrollbar-track { background: #dbdbdb; }
+::-webkit-scrollbar-thumb { background: linear-gradient(to bottom, #14a1f9, #e100f9); }
+
+/* Shared */
+.section-title {
+    font-size: 4rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.btn {
+    display: inline-block;
+    padding: .5rem 1.5rem;
+    border: var(--border);
+    border-radius: 50px;
+    background: transparent;
+    color: #000;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+
+.btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* Gradient underline that grows left → right (nav, footer, inline links) */
+.header a,
+.u-link {
+    position: relative;
+}
+
+.header a::after,
+.u-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--grad);
+    transition: width .3s ease;
+}
+
+.header a:hover::after,
+.u-link:hover::after {
+    width: 100%;
+}
+
+/* ===== Header ===== */
+.header {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+    height: 64px;
+    padding: .5rem 1.5rem;
+    background: rgba(0, 0, 0, .8);
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+.header .logo {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: #eee;
+    font-size: 1rem;
+}
+
+.visit-btn {
+    display: inline-block;
+    padding: .7rem 1.5rem;
+    border-radius: 50px;
+    background: linear-gradient(to right, #14a1f9, #e100f9);
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.visit-btn::after { display: none; }
+
+.visit-btn:hover {
+    background: linear-gradient(to left, #14a1f9, #e100f9);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* ===== Hero / About ===== */
+.about {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6rem 12% 2rem;
+}
+
+.about .about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10rem;
+}
+
+/* Photo frames: the portrait has a white backdrop, so it is multiplied
+   over a faint brand tint to keep the circle / rounded square visible. */
+.about-pic,
+.experience-pic {
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--photo-tint);
+    isolation: isolate;
+}
+
+.about-pic img,
+.experience-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+}
+
+.about-pic {
+    width: clamp(220px, 22vw + 160px, 576px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.about-text .hi {
+    font-size: 1.5rem;
+}
+
+.about-text h1 {
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* Typing effect: every letter is laid out from the start (invisible),
+   so the hero never shifts while the name types in. */
+.about-text h1 .ch {
+    position: relative;
+    opacity: 0;
+}
+
+.about-text h1 .ch.shown { opacity: 1; }
+
+.about-text h1 .ch.caret::after {
+    content: '';
+    position: absolute;
+    top: 12%;
+    right: -.12em;
+    width: 3px;
+    height: 76%;
+    border-radius: 3px;
+    background: linear-gradient(to bottom, #14a1f9, #e100f9);
+    animation: caret-blink .9s steps(1) infinite;
+}
+
+.about-text h1 .ch.caret.before::after {
+    right: auto;
+    left: -.12em;
+}
+
+@keyframes caret-blink {
+    50% { opacity: 0; }
+}
+
+.about-text .role,
+.exp-card h3,
+.badge i {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.about-text .role {
+    font-size: 2rem;
+    line-height: 1.35;
+    margin-top: .4rem;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 1rem 0;
+    padding: .35rem 1rem;
+    border: var(--border);
+    border-radius: 50px;
+    font-size: .85rem;
+}
+
+.badge {
+    color: #000;
+    transition: background .3s ease, color .3s ease;
+}
+
+/* Same hover as the outlined buttons; the gradient icons stay visible on black */
+.badge:hover {
+    background: #000;
+    color: #fff;
+}
+
+.badge-ext {
+    font-size: .65rem;
+}
+
+.about-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.socials {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.75rem;
+}
+
+.socials a {
+    display: flex;
+    align-items: center;
+    font-size: 2.5rem;
+    color: #000;
+    transition: transform .3s ease;
+}
+
+.socials svg {
+    width: 2.3rem;
+    height: 2.3rem;
+    fill: currentColor;
+}
+
+.socials a:hover {
+    transform: scale(1.1);
+}
+
+/* ===== Experience ===== */
+.experience,
+.projects,
+.skills,
+.contact {
+    padding: 8rem 12% 0;
+}
+
+.experience-row {
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+    margin-top: 3rem;
+}
+
+.experience-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 2rem;
+}
+
+.exp-card {
+    padding: 3rem;
+    border: var(--border);
+    border-radius: 40px;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease, transform .3s ease;
+}
+
+.exp-card > i {
+    font-size: 1.65rem;
+}
+
+.exp-card h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-top: 1.5rem;
+}
+
+.exp-card .highlight {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: .2rem 0 .6rem;
+}
+
+.exp-card p {
+    line-height: 1.5;
+}
+
+.exp-link {
+    display: inline-block;
+    margin-top: .75rem;
+    font-size: .9rem;
+    font-weight: 500;
+}
+
+.exp-link i {
+    font-size: .7rem;
+    margin-left: .25rem;
+}
+
+.exp-card:hover {
+    background: #000;
+    color: #fff;
+    transform: scale(1.02);
+}
+
+.experience-pic {
+    width: clamp(280px, 24.3vw, 462px);
+    aspect-ratio: 462 / 460;
+    border-radius: 40px;
+}
+
+
+/* ===== Projects ===== */
+/* 4 projects → a centred 2 × 2 grid; cards match the height of their row-mate only */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    max-width: 1040px;
+    margin: 3rem auto 0;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2.5rem 2.25rem 2.75rem;
+    border: var(--border);
+    border-radius: 40px;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease, transform .3s ease;
+}
+
+.project-card > img,
+.project-gh-box {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: .75rem;
+    object-fit: cover;
+}
+
+/* Wide screenshots: show the whole page on a dark letterbox instead of cropping */
+.project-card > img.shot-contain {
+    object-fit: contain;
+    background: #0b0b0f;
+}
+
+.project-gh-box {
+    display: grid;
+    place-items: center;
+    background: var(--grad);
+    color: #fff;
+    font-size: 7rem;
+}
+
+/* Video preview (Bhusatya) — same 4:3 box as the screenshots */
+.project-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: .75rem;
+    overflow: hidden;
+    background: #0b0b0f;
+}
+
+.video-open {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.video-open:focus-visible { outline-offset: -3px; }
+
+.preview-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Wider than 4:3 (screen recordings): letterbox so no UI is cropped */
+.preview-video.wide { object-fit: contain; }
+
+.industry-pill {
+    position: absolute;
+    top: .75rem;
+    left: .75rem;
+    padding: .2rem .8rem;
+    border-radius: 50px;
+    background: rgba(0, 0, 0, .7);
+    color: #fff;
+    font-size: .75rem;
+}
+
+.video-toggle {
+    position: absolute;
+    right: .6rem;
+    bottom: .6rem;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .6);
+    color: #fff;
+    font-size: .8rem;
+    cursor: pointer;
+    transition: background .3s ease;
+}
+
+.video-toggle:hover { background: rgba(0, 0, 0, .85); }
+
+.video-center-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--grad);
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+.project-metrics {
+    margin-top: .75rem;
+    font-size: .85rem;
+}
+
+.project-metrics span {
+    font-weight: 600;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.projects-more {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+/* ===== Video modal ===== */
+.video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 0 2rem;
+    background: rgba(0, 0, 0, .8);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+.video-modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.video-modal-panel {
+    position: relative;
+    width: min(960px, 95vw);
+}
+
+.modal-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 1.5rem;
+    background: #000;
+}
+
+.video-modal-close {
+    position: absolute;
+    top: -3.25rem;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+}
+
+.video-modal-close:hover {
+    background: #fff;
+    color: #000;
+}
+
+body.modal-open { overflow: hidden; }
+
+.project-card h3 {
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-top: 1.75rem;
+}
+
+.project-desc {
+    line-height: 1.5;
+    margin-top: 1.25rem;
+}
+
+.project-stack {
+    margin-top: .75rem;
+    font-size: .85rem;
+    color: var(--muted);
+    transition: color .3s ease;
+}
+
+.project-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 2rem;
+}
+
+.project-card:hover {
+    background: #000;
+    color: #fff;
+    transform: scale(1.03);
+}
+
+.project-card:hover .project-stack { color: #bbb; }
+
+.project-card:hover .btn {
+    border-color: #fff;
+    color: #fff;
+}
+
+.project-card:hover .btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* ===== Skills ===== */
+.section-sub {
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* Desktop: masonry columns so every card hugs its content.
+   Tablet / mobile switch to the grid areas in the media queries. */
+.skills-grid {
+    column-count: 3;
+    column-gap: 2rem;
+    margin-top: 3rem;
+}
+
+.skill-lang  { grid-area: lang; }
+.skill-front { grid-area: front; }
+.skill-back  { grid-area: back; }
+.skill-ai    { grid-area: ai; }
+.skill-db    { grid-area: db; }
+.skill-vec   { grid-area: vec; }
+.skill-tools { grid-area: tools; }
+.skill-cert  { grid-area: cert; }
+
+.skill-card {
+    display: flex;
+    flex-direction: column;
+    break-inside: avoid;
+    margin-bottom: 2rem;
+    padding: 2rem 2.25rem;
+    border: var(--border);
+    border-radius: 40px;
+    transition: background .3s ease, color .3s ease, transform .3s ease;
+}
+
+.skill-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+.skill-head i {
+    font-size: 1.4rem;
+}
+
+.skill-head h3 {
+    flex: 1;
+    font-size: 1.3rem;
+    font-weight: 600;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.skill-count {
+    min-width: 2rem;
+    padding: .1rem .55rem;
+    border-radius: 50px;
+    background: var(--grad);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.chip {
+    padding: .3rem 1rem;
+    border: var(--border);
+    border-radius: 50px;
+    font-size: .9rem;
+    transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+
+.chip:hover {
+    background: #000;
+    color: #fff;
+}
+
+.cert-name {
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+.cert-issuer {
+    color: var(--muted);
+    transition: color .3s ease;
+}
+
+.cert-btn {
+    align-self: flex-start;
+    margin-top: 1.25rem;
+}
+
+.cert-btn i {
+    font-size: .8rem;
+    margin-left: .3rem;
+}
+
+.skill-ai .skill-chips { gap: .7rem; }
+
+/* Same dark-card hover as Experience / Projects */
+.skill-card:hover {
+    background: #000;
+    color: #fff;
+    transform: scale(1.02);
+}
+
+.skill-card:hover .chip,
+.skill-card:hover .btn {
+    border-color: #fff;
+    color: #fff;
+}
+
+.skill-card:hover .chip:hover,
+.skill-card:hover .btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+.skill-card:hover .cert-issuer { color: #bbb; }
+
+/* ===== Contact ===== */
+.contact {
+    padding-bottom: 24rem;
+}
+
+.contact-sub {
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 4rem;
+}
+
+.email-field {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    width: min(640px, 100%);
+    height: clamp(64px, 6vw, 96px);
+    padding: 0 2rem;
+    border: var(--border);
+    border-radius: 40px;
+    cursor: text;
+    transition: box-shadow .3s ease;
+}
+
+.email-field:focus-within {
+    box-shadow: 0 0 0 4px rgba(20, 161, 249, .3);
+}
+
+.email-field i {
+    font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+}
+
+.email-field input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: clamp(1.1rem, 1.9vw, 1.75rem);
+}
+
+.contact-form .btn {
+    margin-top: 2rem;
+}
+
+.form-status {
+    min-height: 1.5em;
+    margin-top: 1rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+.form-status.error { color: #b00020; }
+
+.contact-direct {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.contact-direct a { color: #000; }
+
+/* ===== Footer ===== */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1rem 36px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 3rem;
+}
+
+.footer-links a {
+    font-weight: 500;
+}
+
+.copyright {
+    margin-top: 25px;
+    font-size: .95rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1700px) {
+    .exp-card { padding: 2.5rem; }
+}
+
+@media (max-width: 1440px) {
+    .experience-row {
+        flex-direction: column;
+        gap: 3rem;
+    }
+    .experience-pic {
+        order: -1;
+        width: min(360px, 100%);
+    }
+    .experience-grid { width: 100%; }
+}
+
+@media (max-width: 1280px) {
+    .header { gap: 2rem; }
+    .about .about-container { gap: 3rem; }
+    .projects-grid { gap: 2rem; }
+    .skills-grid {
+        display: grid;
+        column-count: auto;
+        gap: 2rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "lang  front"
+            "back  back"
+            "ai    ai"
+            "db    vec"
+            "tools tools"
+            "cert  cert";
+    }
+    .skill-card { margin-bottom: 0; }
+    .cert-btn { margin-top: auto; }
+    .cert-issuer { margin-bottom: 1.25rem; }
+}
+
+@media (max-width: 768px) {
+    .visit-btn { display: none; }
+
+    .about { padding: 8rem 6% 3rem; }
+    .about .about-container {
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+    .about-pic { width: 320px; }
+
+    .experience,
+    .projects,
+    .skills,
+    .contact {
+        padding: 7rem 6% 0;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: "lang" "front" "back" "ai" "db" "vec" "tools" "cert";
+        gap: 1.5rem;
+    }
+    .skill-card { padding: 1.75rem 1.5rem; border-radius: 30px; }
+    .section-title { font-size: 3rem; }
+
+    .experience-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    .projects-grid {
+        max-width: 520px;
+        margin-inline: auto;
+    }
+
+    .email-field { border-radius: 30px; padding: 0 1.5rem; }
+    .contact { padding-bottom: 10rem; }
+}
+
+@media (max-width: 600px) {
+    .header {
+        width: 85%;
+        justify-content: space-between;
+    }
+    .menu-btn { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 1rem);
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 3.5rem;
+        padding: 3.5rem 0 2.5rem;
+        background: rgba(0, 0, 0, .8);
+        border-radius: 2.5rem;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 1.1rem; }
+
+    .about-pic { width: 75vw; }
+    .about-text h1 { font-size: 3rem; }
+    .about-text .role { font-size: 1.6rem; }
+    .section-title { font-size: 2.5rem; }
+
+    .exp-card { padding: 2rem; }
+    .project-card { padding: 2rem 1.5rem 3rem; }
+    .project-card h3 { font-size: 1.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+    .video-center-play { display: grid; }
+    .video-toggle { display: none; }
+}
