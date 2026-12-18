@@ -321,6 +321,7 @@ button:focus-visible {
 .experience,
 .projects,
 .skills,
+.achievements,
 .contact {
     padding: 8rem 12% 0;
 }
@@ -370,22 +371,40 @@ button:focus-visible {
     line-height: 1.5;
 }
 
-.exp-link {
-    display: inline-block;
-    margin-top: .75rem;
-    font-size: .9rem;
-    font-weight: 500;
+.exp-card .exp-note {
+    margin-top: .6rem;
+    font-size: .92rem;
+    color: var(--muted);
+    transition: color .3s ease;
 }
 
-.exp-link i {
-    font-size: .7rem;
-    margin-left: .25rem;
+.exp-card:hover .exp-note {
+    color: #bbb;
+}
+
+.exp-btn {
+    margin-top: 1.25rem;
+}
+
+.exp-btn i {
+    font-size: .8rem;
+    margin-left: .3rem;
 }
 
 .exp-card:hover {
     background: #000;
     color: #fff;
     transform: scale(1.02);
+}
+
+.exp-card:hover .btn {
+    border-color: #fff;
+    color: #fff;
+}
+
+.exp-card:hover .btn:hover {
+    background: #fff;
+    color: #000;
 }
 
 .experience-pic {
@@ -659,7 +678,6 @@ body.modal-open { overflow: hidden; }
 .skill-db    { grid-area: db; }
 .skill-vec   { grid-area: vec; }
 .skill-tools { grid-area: tools; }
-.skill-cert  { grid-area: cert; }
 
 .skill-card {
     display: flex;
@@ -723,26 +741,6 @@ body.modal-open { overflow: hidden; }
     color: #fff;
 }
 
-.cert-name {
-    font-size: 1.5rem;
-    line-height: 1.3;
-}
-
-.cert-issuer {
-    color: var(--muted);
-    transition: color .3s ease;
-}
-
-.cert-btn {
-    align-self: flex-start;
-    margin-top: 1.25rem;
-}
-
-.cert-btn i {
-    font-size: .8rem;
-    margin-left: .3rem;
-}
-
 .skill-ai .skill-chips { gap: .7rem; }
 
 /* Same dark-card hover as Experience / Projects */
@@ -752,19 +750,84 @@ body.modal-open { overflow: hidden; }
     transform: scale(1.02);
 }
 
-.skill-card:hover .chip,
-.skill-card:hover .btn {
+.skill-card:hover .chip {
     border-color: #fff;
     color: #fff;
 }
 
-.skill-card:hover .chip:hover,
-.skill-card:hover .btn:hover {
+.skill-card:hover .chip:hover {
     background: #fff;
     color: #000;
 }
 
-.skill-card:hover .cert-issuer { color: #bbb; }
+/* ===== Achievements ===== */
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    max-width: 1040px;
+    margin: 3rem auto 0;
+}
+
+.ach-card {
+    display: flex;
+    flex-direction: column;
+    padding: 3rem;
+    border: var(--border);
+    border-radius: 40px;
+    transition: background .3s ease, color .3s ease, transform .3s ease;
+}
+
+.ach-card > i {
+    font-size: 1.65rem;
+}
+
+.ach-card h3 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-top: 1.5rem;
+}
+
+.ach-card .highlight {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: .25rem 0 .75rem;
+}
+
+.ach-card p {
+    line-height: 1.5;
+}
+
+.ach-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: auto;
+    padding-top: 1.75rem;
+}
+
+.ach-actions .btn i {
+    font-size: .8rem;
+    margin-left: .3rem;
+}
+
+.ach-card:hover {
+    background: #000;
+    color: #fff;
+    transform: scale(1.02);
+}
+
+.ach-card:hover .btn {
+    border-color: #fff;
+    color: #fff;
+}
+
+.ach-card:hover .btn:hover {
+    background: #fff;
+    color: #000;
+}
 
 /* ===== Contact ===== */
 .contact {
@@ -950,16 +1013,28 @@ footer {
             "back  back"
             "ai    ai"
             "db    vec"
-            "tools tools"
-            "cert  cert";
+            "tools tools";
     }
     .skill-card { margin-bottom: 0; }
-    .cert-btn { margin-top: auto; }
-    .cert-issuer { margin-bottom: 1.25rem; }
+}
+
+@media (max-width: 960px) {
+    .header {
+        gap: 1.25rem;
+        padding: .5rem 1.25rem;
+    }
+    .nav-links { gap: 1.1rem; }
+    .nav-links a { font-size: .92rem; }
+    .visit-btn {
+        padding: .6rem 1.15rem;
+        font-size: .9rem;
+    }
 }
 
 @media (max-width: 768px) {
     .visit-btn { display: none; }
+    .nav-links { gap: .95rem; }
+    .nav-links a { font-size: .9rem; }
 
     .about { padding: 8rem 6% 3rem; }
     .about .about-container {
@@ -971,23 +1046,26 @@ footer {
     .experience,
     .projects,
     .skills,
+    .achievements,
     .contact {
         padding: 7rem 6% 0;
     }
 
     .skills-grid {
         grid-template-columns: 1fr;
-        grid-template-areas: "lang" "front" "back" "ai" "db" "vec" "tools" "cert";
+        grid-template-areas: "lang" "front" "back" "ai" "db" "vec" "tools";
         gap: 1.5rem;
     }
     .skill-card { padding: 1.75rem 1.5rem; border-radius: 30px; }
     .section-title { font-size: 3rem; }
 
     .experience-grid,
-    .projects-grid {
+    .projects-grid,
+    .achievements-grid {
         grid-template-columns: 1fr;
     }
-    .projects-grid {
+    .projects-grid,
+    .achievements-grid {
         max-width: 520px;
         margin-inline: auto;
     }
@@ -1024,7 +1102,8 @@ footer {
     .about-text .role { font-size: 1.6rem; }
     .section-title { font-size: 2.5rem; }
 
-    .exp-card { padding: 2rem; }
+    .exp-card,
+    .ach-card { padding: 2rem; }
     .project-card { padding: 2rem 1.5rem 3rem; }
     .project-card h3 { font-size: 1.6rem; }
 }
