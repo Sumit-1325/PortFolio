@@ -468,8 +468,8 @@ button:focus-visible {
     object-fit: cover;
 }
 
-/* Wider than 4:3 (screen recordings): letterbox so no UI is cropped */
-.preview-video.wide { object-fit: contain; }
+/* Non-4:3 videos (wide or portrait): letterbox so no UI or captions are cropped */
+.preview-video.contain { object-fit: contain; }
 
 .industry-pill {
     position: absolute;

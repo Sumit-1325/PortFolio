@@ -97,9 +97,9 @@ window.addEventListener('resize', () => { if (window.innerWidth > 600) setMenu(f
         const toggle = box.querySelector('.video-toggle');
         const state = { box, video, userPaused: reduceMotion, inView: false }; // never autoplay for reduced-motion visitors
 
-        const markWide = () => video.classList.toggle('wide', video.videoWidth / video.videoHeight > 4 / 3 + .01);
-        if (video.readyState >= 1) markWide();
-        else video.addEventListener('loadedmetadata', markWide);
+        const markContain = () => video.classList.toggle('contain', Math.abs(video.videoWidth / video.videoHeight - 4 / 3) > .01);
+        if (video.readyState >= 1) markContain();
+        else video.addEventListener('loadedmetadata', markContain);
 
         const syncToggle = () => {
             const playing = !video.paused;
