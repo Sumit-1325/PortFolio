@@ -777,58 +777,115 @@ body.modal-open { overflow: hidden; }
     color: var(--muted);
 }
 
-.contact-form {
+.contact-box {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-top: 4rem;
 }
 
-.email-field {
+.email-pill {
     display: flex;
     align-items: center;
-    gap: 1.1rem;
+    justify-content: space-between;
+    gap: .75rem;
     width: min(640px, 100%);
-    height: clamp(64px, 6vw, 96px);
-    padding: 0 2rem;
+    min-height: clamp(64px, 6vw, 96px);
+    padding: .75rem 1.25rem .75rem 2rem;
     border: var(--border);
     border-radius: 40px;
-    cursor: text;
     transition: box-shadow .3s ease;
 }
 
-.email-field:focus-within {
+.email-pill:focus-within {
     box-shadow: 0 0 0 4px rgba(20, 161, 249, .3);
 }
 
-.email-field i {
+.email-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(.95rem, 1.8vw, 1.55rem);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+    transition: color .2s ease;
+}
+
+.email-link:hover {
+    color: #14a1f9;
+}
+
+.email-link i {
+    flex-shrink: 0;
     font-size: clamp(1.25rem, 1.8vw, 1.75rem);
 }
 
-.email-field input {
-    flex: 1;
-    min-width: 0;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-size: clamp(1.1rem, 1.9vw, 1.75rem);
+.copy-wrap {
+    position: relative;
+    flex-shrink: 0;
 }
 
-.contact-form .btn {
+.copy-btn {
+    display: grid;
+    place-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    background: transparent;
+    color: #000;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+}
+
+.copy-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+.copy-btn[data-copied] {
+    background: #000;
+    color: #fff;
+}
+
+.copy-status {
+    position: absolute;
+    inset-block-end: calc(100% + .5rem);
+    inset-inline-end: 0;
+    padding: .25rem .65rem;
+    border-radius: 50px;
+    background: #000;
+    color: #fff;
+    font-size: .8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+
+.copy-btn[data-copied] + .copy-status,
+.copy-btn[data-failed] + .copy-status {
+    opacity: 1;
+}
+
+.copy-btn[data-failed] + .copy-status {
+    background: #b00020;
+}
+
+.contact-actions {
     margin-top: 2rem;
 }
 
-.form-status {
-    min-height: 1.5em;
-    margin-top: 1rem;
-    color: var(--muted);
-    text-align: center;
+.contact-actions .btn i {
+    margin-left: .4rem;
+    font-size: .85em;
 }
 
-.form-status.error { color: #b00020; }
-
 .contact-direct {
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
     text-align: center;
     color: var(--muted);
     line-height: 1.8;
@@ -935,7 +992,7 @@ footer {
         margin-inline: auto;
     }
 
-    .email-field { border-radius: 30px; padding: 0 1.5rem; }
+    .email-pill { border-radius: 30px; padding: .6rem .9rem .6rem 1.25rem; }
     .contact { padding-bottom: 10rem; }
 }
 

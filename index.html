@@ -297,19 +297,25 @@
         <!-- ===== Contact ===== -->
         <section class="contact" id="contact">
             <h2 class="section-title">Contact Me</h2>
-            <p class="contact-sub">Open to Full-Stack &amp; AI/ML internships. Drop your email and I&rsquo;ll get back to you.</p>
-            <form class="contact-form" id="contact-form">
-                <label class="email-field">
-                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-                    <span class="sr-only">Your email address</span>
-                    <input type="email" name="email" placeholder="example@email.com" autocomplete="email" required>
-                </label>
-                <!-- Honeypot: real visitors never see or fill this -->
-                <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <button type="submit" class="btn">Submit</button>
-                <p class="form-status" role="status" aria-live="polite"></p>
-            </form>
-            <p class="contact-direct">Or email me directly: <a href="mailto:sumit.thakur.dev@gmail.com" class="u-link">sumit.thakur.dev@gmail.com</a> &middot; Mumbai, India</p>
+            <p class="contact-sub">Open to Full-Stack &amp; AI/ML internships. Click below to message me directly in Gmail.</p>
+            <div class="contact-box">
+                <div class="email-pill">
+                    <a id="contact-email" class="email-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sumit.thakur.dev@gmail.com" target="_blank" rel="noopener">
+                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                        <span>sumit.thakur.dev@gmail.com</span>
+                    </a>
+                    <span class="copy-wrap">
+                        <button type="button" class="copy-btn" command="--copy" commandfor="contact-email" aria-label="Copy email address">
+                            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                        </button>
+                        <span class="copy-status" role="status"></span>
+                    </span>
+                </div>
+                <div class="contact-actions">
+                    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sumit.thakur.dev@gmail.com" class="btn" target="_blank" rel="noopener">Open in Gmail <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <p class="contact-direct">Or use your default email app: <a href="mailto:sumit.thakur.dev@gmail.com" class="u-link">sumit.thakur.dev@gmail.com</a> &middot; Mumbai, India</p>
         </section>
     </main>
 

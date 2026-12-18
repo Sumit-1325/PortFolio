@@ -1,7 +1,3 @@
-// TODO: paste your Formspree (or similar) endpoint, e.g. 'https://formspree.io/f/xxxxxxx'.
-// Left empty, the form falls back to opening the visitor's email app.
-const FORM_ENDPOINT = '';
-const CONTACT_EMAIL = 'sumit.thakur.dev@gmail.com';
 const PLACEHOLDER_IMG = 'images/placeholder.svg';
 
 /* ===== Mobile menu ===== */
@@ -187,48 +183,79 @@ document.querySelectorAll('a[href="#"]').forEach(link => {
     link.addEventListener('click', e => e.preventDefault());
 });
 
-/* ===== Contact form ===== */
-const form = document.getElementById('contact-form');
-const emailInput = form.querySelector('input[name="email"]');
-const submitBtn = form.querySelector('button[type="submit"]');
-const statusEl = form.querySelector('.form-status');
+/* ===== Copy email button ===== */
+(function copyEmailControl() {
+    const timers = new WeakMap();
+    let lastMessage = '';
 
-function setStatus(message, isError = false) {
-    statusEl.textContent = message;
-    statusEl.classList.toggle('error', isError);
-}
-
-form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (form.elements._gotcha.value) return; // bot filled the honeypot
-
-    const email = emailInput.value.trim();
-
-    if (!FORM_ENDPOINT) {
-        const subject = encodeURIComponent('Portfolio contact');
-        const body = encodeURIComponent(`Hi Sumit, please get back to me at: ${email}`);
-        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-        setStatus('Opening your email app…');
-        return;
+    function legacyCopy(text) {
+        const previousFocus = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try {
+            return document.execCommand('copy');
+        } finally {
+            field.remove();
+            previousFocus?.focus({ preventScroll: true });
+        }
     }
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
-    setStatus('');
+    function report(button, ok) {
+        const tip = button.nextElementSibling;
+        const icon = button.querySelector('i');
+        clearTimeout(timers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
 
-    try {
-        const res = await fetch(FORM_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ email })
+        let message = ok ? 'Copied' : 'Copy failed';
+        if (message === lastMessage) message += '\u00A0';
+        lastMessage = message;
+
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        if (icon) icon.className = ok ? 'fa-solid fa-check' : 'fa-regular fa-copy';
+        requestAnimationFrame(() => { tip.textContent = message; });
+
+        timers.set(button, setTimeout(() => {
+            button.removeAttribute('data-copied');
+            button.removeAttribute('data-failed');
+            if (icon) icon.className = 'fa-regular fa-copy';
+            tip.textContent = '';
+        }, 2000));
+    }
+
+    async function copy(button, target) {
+        const text = target.innerText.trim();
+        if (!text) return;
+        try {
+            if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(text);
+            } else if (!legacyCopy(text)) {
+                throw new Error('Copy failed');
+            }
+            report(button, true);
+        } catch {
+            report(button, legacyCopy(text));
+        }
+    }
+
+    if ('CommandEvent' in window) {
+        document.addEventListener('command', event => {
+            if (event.command === '--copy' && event.source && event.target) {
+                copy(event.source, event.target);
+            }
+        }, true);
+    } else {
+        document.addEventListener('click', event => {
+            if (event.defaultPrevented) return;
+            const button = event.target.closest('button[command="--copy"]');
+            if (!button) return;
+            const target = document.getElementById(button.getAttribute('commandfor'));
+            if (target) copy(button, target);
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        setStatus('Thanks! I’ll get back to you soon.');
-        form.reset();
-    } catch {
-        setStatus('Something went wrong. Please email me directly.', true);
-    } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit';
     }
-});
+})();
